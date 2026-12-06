@@ -1,0 +1,13 @@
+[Unit]
+Description=Map Android dynamic partitions from super
+DefaultDependencies=no
+Before=local-fs-pre.target local-fs.target systemd-modules-load.service droid-hal-init.service
+Wants=local-fs-pre.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/sh /usr/bin/droid/dynparts-setup.sh
+
+[Install]
+WantedBy=local-fs.target

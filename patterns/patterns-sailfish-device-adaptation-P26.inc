@@ -67,6 +67,11 @@ Requires: jolla-devicelock-daemon-encsfa
 # For GPS
 Requires: geoclue-provider-hybris
 
+# Android system/vendor live in logical partitions inside `super`:
+# dynparts-setup.service maps them with dmsetup (see sparse/usr/bin/droid/dynparts-setup.sh)
+Requires: device-mapper
+Requires: parse-android-dynparts
+
 # For FM radio on some QCOM devices
 #Requires: qt5-qtmultimedia-plugin-mediaservice-irisradio
 #Requires: jolla-mediaplayer-radio

@@ -1,0 +1,16 @@
+[Unit]
+Description=Droid mount for /product
+DefaultDependencies=no
+Requires=dynparts-setup.service
+After=dynparts-setup.service 
+Before=local-fs.target systemd-modules-load.service droid-hal-init.service
+
+[Mount]
+What=/dev/mapper/dynpart-product
+Where=/product
+Type=ext4
+Options=ro
+TimeoutSec=10
+
+[Install]
+WantedBy=local-fs.target

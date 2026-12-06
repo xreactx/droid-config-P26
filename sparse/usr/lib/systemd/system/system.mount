@@ -1,0 +1,16 @@
+[Unit]
+Description=Droid mount for /system
+DefaultDependencies=no
+Requires=system_root.mount
+After=dynparts-setup.service system_root.mount
+Before=local-fs.target systemd-modules-load.service droid-hal-init.service
+
+[Mount]
+What=/system_root/system
+Where=/system
+Type=none
+Options=bind,ro
+TimeoutSec=10
+
+[Install]
+WantedBy=local-fs.target
