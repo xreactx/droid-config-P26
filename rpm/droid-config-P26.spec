@@ -13,7 +13,8 @@
 # Pixel ratio 1.0 was originally jolla phone with 245ppi, and the devices
 # should roughly have their ppi compared to that. Large displays can use
 # bigger ratio if seen fit. Values are with 0.25 increments.
-%define pixel_ratio 1.0
+# 1440x1440 on 4.5" is ~453 ppi, same density class as Xperia 10 (1.75)
+%define pixel_ratio 1.75
 
 %include droid-configs-device/droid-configs.inc
 %include patterns/patterns-sailfish-device-adaptation-P26.inc
