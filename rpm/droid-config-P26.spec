@@ -16,6 +16,11 @@
 # 1440x1440 on 4.5" is ~453 ppi, same density class as Xperia 10 (1.75)
 %define pixel_ratio 1.75
 
+# droid-configs-device's sparse/ ships /etc/ofono/binder.conf (+ binder.d), which Jolla's generic
+# ofono-configs-binder also ships. Take over that package, per droid-configs.inc "Overwriting other configs".
+Provides: ofono-configs
+Obsoletes: ofono-configs-binder
+
 %include droid-configs-device/droid-configs.inc
 %include patterns/patterns-sailfish-device-adaptation-P26.inc
 %include patterns/patterns-sailfish-device-configuration-P26.inc
